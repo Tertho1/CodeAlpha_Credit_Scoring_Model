@@ -7,6 +7,7 @@ It orchestrates the data loading, preprocessing, model training, and evaluation.
 
 from dataset_loader import load_credit_score_data
 from data_preprocessing import preprocess_credit_data
+from model_training import train_credit_score_models
 import pandas as pd
 import numpy as np
 
@@ -37,7 +38,12 @@ def main():
             train_df, test_df
         )
 
-        if X_train is not None and X_val is not None:
+        if (
+            X_train is not None
+            and X_val is not None
+            and y_train is not None
+            and y_val is not None
+        ):
             print("\n✅ DATA PREPROCESSING COMPLETED SUCCESSFULLY!")
             print(
                 f"   • Training set: {X_train.shape[0]:,} samples, {X_train.shape[1]} features"
@@ -57,22 +63,47 @@ def main():
         print(f"❌ Error during preprocessing: {str(e)}")
         return
 
-    # Step 3: Model training (placeholder for future implementation)
-    print("\n🤖 STEP 3: MODEL TRAINING")
-    print("   ⏳ Model training will be implemented in the next phase...")
+    # Step 3: Model training and evaluation
+    print("\n🤖 STEP 3: MODEL TRAINING & EVALUATION")
+    print("   🚀 Training multiple classification algorithms...")
 
-    # Step 4: Model evaluation (placeholder for future implementation)
-    print("\n📊 STEP 4: MODEL EVALUATION")
-    print("   ⏳ Model evaluation will be implemented in the next phase...")
+    try:
+        # Get feature names for analysis
+        feature_names = X_train.columns.tolist()
+
+        # Train and evaluate models
+        trainer = train_credit_score_models(
+            X_train, X_val, y_train, y_val, feature_names
+        )
+
+        print("\n✅ MODEL TRAINING & EVALUATION COMPLETED!")
+        print(
+            f"   • Models trained: Logistic Regression, Decision Tree, Random Forest, XGBoost"
+        )
+        print(f"   • Best model identified and evaluated")
+        print(f"   • Feature importance analysis completed")
+
+    except Exception as e:
+        print(f"❌ Error during model training: {str(e)}")
+        trainer = None
 
     print("\n" + "=" * 60)
-    print("✅ DATA LOADING & PREPROCESSING COMPLETED SUCCESSFULLY!")
-    print("📋 Next steps:")
-    print("   1. ✅ Data loading - COMPLETED")
-    print("   2. ✅ Data preprocessing - COMPLETED")
-    print("   3. ⏳ Train machine learning models")
-    print("   4. ⏳ Evaluate model performance")
-    print("   5. ⏳ Deploy the best model")
+    if trainer is not None:
+        print("✅ COMPLETE CREDIT SCORING PIPELINE EXECUTED SUCCESSFULLY!")
+        print("📋 Pipeline Status:")
+        print("   1. ✅ Data loading - COMPLETED")
+        print("   2. ✅ Data preprocessing - COMPLETED")
+        print("   3. ✅ Model training & evaluation - COMPLETED")
+        print("   4. ⏳ Model deployment - READY FOR IMPLEMENTATION")
+        print("   5. ⏳ Production monitoring - READY FOR IMPLEMENTATION")
+    else:
+        print("⚠️  PIPELINE PARTIALLY COMPLETED")
+        print("📋 Pipeline Status:")
+        print("   1. ✅ Data loading - COMPLETED")
+        print("   2. ✅ Data preprocessing - COMPLETED")
+        print("   3. ❌ Model training & evaluation - FAILED")
+        print("   4. ⏳ Model deployment - PENDING")
+        print("   5. ⏳ Production monitoring - PENDING")
     print("=" * 60)
 
 
